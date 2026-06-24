@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Qori Salud · Fitoterapia Andina con Evidencia</title>
+    <!-- Fuentes profesionales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset y variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --verde-profundo: #1E3D2E;
+            --oro-quemado: #B8860B;
+            --dorado-claro: #D4A843;
+            --gris-claro: #F5F3F0;
+            --texto-oscuro: #1A1A1A;
+            --texto-gris: #4A4A4A;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            font-family: var(--font);
+            background-color: #FFFFFF;
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Animación de entrada suave --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .fade-up-d1 { animation-delay: 0.1s; }
+        .fade-up-d2 { animation-delay: 0.2s; }
+        .fade-up-d3 { animation-delay: 0.3s; }
+        .fade-up-d4 { animation-delay: 0.4s; }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid #E8E5E0;
+        }
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--verde-profundo);
+        }
+        .logo span {
+            color: var(--oro-quemado);
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto-gris);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--verde-profundo);
+        }
+        .btn-cta-nav {
+            background: var(--verde-profundo);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            transition: background 0.2s;
+        }
+        .btn-cta-nav:hover {
+            background: #2A5A3F !important;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(170deg, #FAF8F5 0%, #FFFFFF 100%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            color: var(--verde-profundo);
+        }
+        .hero h1 .highlight {
+            color: var(--oro-quemado);
+            position: relative;
+        }
+        .hero p.sub {
+            font-size: 18px;
+            color: var(--texto-gris);
+            margin: 20px 0 32px;
+            max-width: 480px;
+        }
+        .hero-badges {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .badge {
+            background: #FFFFFF;
+            border: 1px solid #DCD8D0;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--texto-gris);
+        }
+        .badge i { color: var(--oro-quemado); margin-right: 6px; }
+        .btn-hero {
+            display: inline-block;
+            background: var(--oro-quemado);
+            color: #FFFFFF !important;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.1s;
+            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.25);
+        }
+        .btn-hero:hover {
+            background: #9A7309;
+            transform: scale(1.02);
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image .icon-large {
+            background: #EAF3DE;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 1/1;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--verde-profundo);
+            border: 1px solid #D4E0C8;
+        }
+        .hero-image .icon-large span {
+            font-size: 80px;
+            margin-bottom: 8px;
+        }
+        .hero-image .icon-large p {
+            font-weight: 600;
+            font-size: 18px;
+            max-width: 200px;
+        }
+
+        /* --- Sección general --- */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--verde-profundo);
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--texto-gris);
+            max-width: 640px;
+            margin: 0 auto 48px;
+            font-size: 17px;
+        }
+
+        /* --- Sobre nosotros --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .about-card {
+            background: var(--gris-claro);
+            padding: 32px 28px;
+            border-radius: 24px;
+            border: 1px solid #EBE7E0;
+        }
+        .about-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--verde-profundo);
+            margin-bottom: 8px;
+        }
+        .about-card .role {
+            font-weight: 500;
+            color: var(--oro-quemado);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .about-card p {
+            color: var(--texto-gris);
+            font-size: 15px;
+        }
+
+        /* --- Servicios (Tiers) --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E1DA;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: box-shadow 0.25s, transform 0.2s;
+        }
+        .service-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+        }
+        .service-card .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--verde-profundo);
+            margin: 12px 0 4px;
+        }
+        .service-card .price small {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--texto-gris);
+        }
+        .service-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+        .service-card p {
+            color: var(--texto-gris);
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+        .btn-service {
+            display: inline-block;
+            background: var(--verde-profundo);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-service:hover { background: #2A5A3F; }
+        .service-card.popular {
+            border-color: var(--oro-quemado);
+            background: #FDFBF7;
+        }
+        .service-card.popular .badge-pop {
+            display: inline-block;
+            background: var(--oro-quemado);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .badge-pop { display: none; }
+        .service-card.popular .badge-pop { display: inline-block; }
+
+        /* --- CTA final --- */
+        .cta-final {
+            background: var(--verde-profundo);
+            color: #fff;
+            border-radius: 40px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+        .cta-final h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .cta-final p {
+            font-size: 17px;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto 28px;
+        }
+        .btn-cta-final {
+            background: #FFFFFF;
+            color: var(--verde-profundo) !important;
+            padding: 16px 48px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .btn-cta-final:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid #E8E5E0;
+            padding: 40px 0 30px;
+            margin-top: 20px;
+        }
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-flex .copy {
+            font-size: 14px;
+            color: var(--texto-gris);
+        }
+        .footer-flex .legal {
+            font-size: 13px;
+            color: var(--texto-gris);
+            max-width: 600px;
+            line-height: 1.7;
+            background: var(--gris-claro);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--oro-quemado);
+        }
+        .footer-flex .legal strong {
+            color: var(--verde-profundo);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            .hero h1 { font-size: 34px; }
+            .hero p.sub { margin: 16px auto; }
+            .hero-badges { justify-content: center; }
+            .hero-image .icon-large { max-width: 200px; margin: 0 auto; }
+            .about-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .header-flex { flex-wrap: wrap; gap: 16px; justify-content: center; }
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            .cta-final { padding: 40px 20px; }
+            .cta-final h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Qori<span>Salud</span></div>
+            <ul class="nav-links">
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto" class="btn-cta-nav">Agendar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="fade-up fade-up-d1">
+                <h1>
+                    Fitoterapia andina<br>
+                    con <span class="highlight">respaldo científico</span>
+                </h1>
+                <p class="sub">
+                    Orientación preventiva para tu bienestar, basada en conocimiento tradicional 
+                    andino y evidencia médica actualizada.
+                </p>
+                <div class="hero-badges">
+                    <span class="badge"><i>🧪</i> Citas Vancouver</span>
+                    <span class="badge"><i>🌿</i> Plantas de Ayacucho</span>
+                    <span class="badge"><i>📋</i> Sin diagnósticos médicos</span>
+                </div>
+                <a href="https://tally.so/r/2EVW0p" target="_blank" class="btn-hero">
+                    Quiero mi orientación →
+                </a>
+            </div>
+            <div class="hero-image fade-up fade-up-d2">
+                <div class="icon-large">
+                    <span>🌱</span>
+                    <p>Conocimiento ancestral<br><strong>Evidencia moderna</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros">
+        <div class="container">
+            <h2 class="section-title fade-up fade-up-d1">¿Quiénes somos?</h2>
+            <p class="section-sub fade-up fade-up-d2">
+                La fusión perfecta entre la gestión empresarial y el rigor médico para ofrecerte 
+                información confiable sobre plantas medicinales.
+            </p>
+            <div class="about-grid">
+                <div class="about-card fade-up fade-up-d3">
+                    <h3>Velarde</h3>
+                    <div class="role">Estudiante de Medicina</div>
+                    <p>
+                        Conocimiento en farmacología, interacciones medicamentosas y fisiología. 
+                        Velarde revisa cada infografía para garantizar que la información sea 
+                        precisa, segura y esté respaldada por estudios científicos (citas Vancouver).
+                    </p>
+                </div>
+                <div class="about-card fade-up fade-up-d4">
+                    <h3>Aldair</h3>
+                    <div class="role">Administrador de Empresas</div>
+                    <p>
+                        Especialista en gestión de servicios y experiencia de usuario. Aldair 
+                        estructura la información para que sea clara, accesible y útil, 
+                        conectando el conocimiento médico con las personas de manera práctica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" style="background: #FAF8F5;">
+        <div class="container">
+            <h2 class="section-title fade-up fade-up-d1">Nuestros servicios</h2>
+            <p class="section-sub fade-up fade-up-d2">
+                Elige la opción que mejor se adapte a tu necesidad. Todo nuestro contenido 
+                es revisado y citado rigurosamente.
+            </p>
+            <div class="services-grid">
+                <!-- Tier 2: PDF -->
+                <div class="service-card fade-up fade-up-d1">
+                    <h4>📄 Guía Premium</h4>
+                    <div class="price">S/ 25 <small>c/u</small></div>
+                    <p>
+                        Reporte detallado en PDF sobre una planta o dolencia específica, 
+                        con dosis, contraindicaciones, interacciones y referencias científicas.
+                    </p>
+                    <a href="https://tally.so/r/2EVW0p" target="_blank" class="btn-service">Quiero la guía</a>
+                </div>
+
+                <!-- Tier 2.5: Micro-consulta -->
+                <div class="service-card popular fade-up fade-up-d2">
+                    <span class="badge-pop">Más vendido</span>
+                    <h4>💬 Micro-consulta</h4>
+                    <div class="price">S/ 20 <small>15 min</small></div>
+                    <p>
+                        Chat por WhatsApp con Velarde. Resuelve dudas puntuales sobre 
+                        plantas, dolencias o interacciones. Respuesta en menos de 2 horas.
+                    </p>
+                    <a href="https://tally.so/r/2EVW0p" target="_blank" class="btn-service">Consultar ahora</a>
+                </div>
+
+                <!-- Tier 3: Llamada -->
+                <div class="service-card fade-up fade-up-d3">
+                    <h4>📞 Asesoría completa</h4>
+                    <div class="price">S/ 50 <small>30 min</small></div>
+                    <p>
+                        Llamada con Velarde (agendada por Calendly). Orientación personalizada 
+                        para dolencias crónicas o casos que requieren un análisis más profundo.
+                    </p>
+                    <a href="https://tally.so/r/2EVW0p" target="_blank" class="btn-service">Agendar llamada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="contacto">
+        <div class="container">
+            <div class="cta-final fade-up">
+                <h2>Empieza hoy tu camino al bienestar</h2>
+                <p>
+                    Completa nuestro formulario de triaje. Velarde analizará tu caso 
+                    y te propondrá la mejor orientación.
+                </p>
+                <a href="https://tally.so/r/2EVW0p" target="_blank" class="btn-cta-final">
+                    Ir al formulario →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-flex">
+            <div class="copy">
+                <strong>Qori Salud</strong><br>
+                Fitoterapia andina con evidencia.<br>
+                © 2026 · Ayacucho, Perú
+            </div>
+            <div class="legal">
+                <strong>⚠️ Aviso legal:</strong> Esta información es de carácter educativo y divulgativo. 
+                No sustituye el diagnóstico ni el tratamiento médico. Velarde es estudiante de medicina; 
+                sus orientaciones son complementarias y no constituyen una consulta médica formal. 
+                Si presenta síntomas, consulte siempre con un profesional de salud.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
